@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Dobór rozmiaru ubrania</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:400px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input,button{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+img{
+max-width:200px;
+margin-top:10px;
+}
+
+#result{
+font-size:20px;
+font-weight:bold;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Dobierz rozmiar ubrania</h2>
+
+<input type="file" id="photo">
+
+<input type="number" id="height" placeholder="Wzrost (cm)">
+<input type="number" id="weight" placeholder="Waga (kg)">
+
+<button onclick="dobierz()">Sprawdź rozmiar</button>
+
+<div id="preview"></div>
+<div id="result"></div>
+
+</div>
+
+<script>
+
+document.getElementById("photo").addEventListener("change", function(event){
+const file = event.target.files[0];
+const reader = new FileReader();
+
+reader.onload = function(e){
+document.getElementById("preview").innerHTML =
+"<img src='"+e.target.result+"'>";
+}
+
+reader.readAsDataURL(file);
+});
+
+
+function dobierz(){
+
+let height = document.getElementById("height").value;
+let weight = document.getElementById("weight").value;
+
+let size = "";
+
+if(weight < 70 && height < 175){
+size = "S";
+}
+else if(weight < 80){
+size = "M";
+}
+else if(weight < 90){
+size = "L";
+}
+else{
+size = "XL";
+}
+
+document.getElementById("result").innerHTML =
+"Proponowany rozmiar: " + size;
+
+}
+
+</script>
+
+</body>
+</html>
